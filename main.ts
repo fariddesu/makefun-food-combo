@@ -5,6 +5,7 @@ const ENTRY_LINE =
   "Avocado blended with chocolate condensed milk sounds like a salad that lost a bet — until the fat carries the cocoa like it was always dessert.";
 
 const DEFAULT_OUTPUT_PATH = "/output/entry.txt";
+const MAX_ENTRY_CHARS = 199;
 
 function resolveOutputPath(argv: string[]): string {
   const idx = argv.indexOf("--out");
@@ -16,8 +17,8 @@ function resolveOutputPath(argv: string[]): string {
 
 function buildPayload(line: string): Buffer {
   const charCount = [...line].length;
-  if (charCount < 1 || charCount >= 200 || line.trim().length === 0) {
-    throw new Error(`Invalid entry line length: ${charCount}`);
+  if (charCount < 1 || charCount > MAX_ENTRY_CHARS || line.trim().length === 0) {
+    throw new Error(`Invalid entry line length: ${charCount} (must be 1..${MAX_ENTRY_CHARS})`);
   }
   if (/[\r\n]/.test(line)) {
     throw new Error("Entry line must be a single line");
